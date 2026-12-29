@@ -3,16 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
   <title>Duel Lab — Tipmaster-style scoreline duels</title>
   <meta name="description" content="A small static tool that settles a Tipmaster-style head-to-head scoreline prediction duel and explains why one prediction won.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="app">
-    <header>
-      <h1>Duel Lab</h1>
-      <p class="tagline">Settle a Tipmaster-style head-to-head scoreline duel.</p>
-    </header>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-content">
+        <p class="eyebrow">Tipmaster-style · World Cup duel simulator</p>
+        <h1 id="page-title">Duel Lab</h1>
+        <p class="tagline">Settle a head-to-head scoreline prediction and see exactly why one beat the other.</p>
+      </div>
+      <ol class="steps" aria-label="How it works">
+        <li><span>1</span>Set the match</li>
+        <li><span>2</span>Enter two predictions</li>
+        <li><span>3</span>Settle the duel</li>
+      </ol>
+    </section>
 
     <section class="card" aria-labelledby="match-heading">
       <h2 id="match-heading">Match</h2>
