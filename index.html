@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duel Lab — Tipmaster-style scoreline duels</title>
+  <meta name="description" content="A small static tool that settles a Tipmaster-style head-to-head scoreline prediction duel and explains why one prediction won.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Duel Lab</h1>
+      <p class="tagline">Settle a Tipmaster-style head-to-head scoreline duel.</p>
+    </header>
+
+    <section class="card" aria-labelledby="match-heading">
+      <h2 id="match-heading">Match</h2>
+      <div class="grid">
+        <label>Home team
+          <input id="homeTeam" type="text" value="Home" autocomplete="off">
+        </label>
+        <label>Away team
+          <input id="awayTeam" type="text" value="Away" autocomplete="off">
+        </label>
+        <label>Stage
+          <select id="stage">
+            <option value="group">Group stage</option>
+            <option value="knockout">Knockout</option>
+          </select>
+        </label>
+        <label>Actual home goals
+          <input id="actualHome" type="number" min="0" max="20" step="1" value="2" inputmode="numeric">
+        </label>
+        <label>Actual away goals
+          <input id="actualAway" type="number" min="0" max="20" step="1" value="1" inputmode="numeric">
+        </label>
+        <label>Actual home possession % (optional)
+          <input id="actualPossession" type="number" min="0" max="100" step="1" value="60" inputmode="numeric" placeholder="Leave blank if unknown">
+        </label>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="predictions-heading">
+      <h2 id="predictions-heading">Predictions</h2>
+      <div class="predictors">
+        <div class="prediction">
+          <h3>You</h3>
+          <div class="grid">
+            <label>Your home goals
+              <input id="youHome" type="number" min="0" max="20" step="1" value="3" inputmode="numeric">
+            </label>
+            <label>Your away goals
+              <input id="youAway" type="number" min="0" max="20" step="1" value="2" inputmode="numeric">
+            </label>
+            <label>Your home possession % (optional)
+              <input id="youPossession" type="number" min="0" max="100" step="1" value="55" inputmode="numeric" placeholder="Optional">
+            </label>
+          </div>
+        </div>
+        <div class="prediction">
+          <h3>Opponent</h3>
+          <div class="grid">
+            <label>Opponent home goals
+              <input id="oppHome" type="number" min="0" max="20" step="1" value="2" inputmode="numeric">
+            </label>
+            <label>Opponent away goals
+              <input id="oppAway" type="number" min="0" max="20" step="1" value="0" inputmode="numeric">
+            </label>
+            <label>Opponent home possession % (optional)
+              <input id="oppPossession" type="number" min="0" max="100" step="1" value="62" inputmode="numeric" placeholder="Optional">
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="settle" type="button">Settle duel</button>
+      <button id="example" type="button" class="secondary">Load example</button>
+    </div>
+
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <section id="result" class="card result" aria-live="polite" hidden>
+      <h2 id="resultTitle">Result</h2>
+      <p id="resultReason"></p>
+      <div id="resultPoints" class="points"></div>
+      <table class="comparison">
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">You</th>
+            <th scope="col">Opponent</th>
+            <th scope="col">Actual</th>
+          </tr>
+        </thead>
+        <tbody id="comparisonBody"></tbody>
+      </table>
+    </section>
+
+    <details class="card">
+      <summary>How the duel is decided</summary>
+      <p>Tipmaster pairs you with one other manager per match. Both predict the exact score. Closest scoreline wins. Exact score is best; then the correct result and goal difference; possession % breaks knockout ties.</p>
+      <p>Duel Lab rubric: exact score (tier 4) &gt; correct result and correct goal difference (tier 3) &gt; correct result only (tier 2) &gt; correct goal difference only (tier 1, defensive) &gt; lower total absolute error &gt; lower goal-difference error. If still tied: group stage is a draw; knockout uses home possession closeness; if still tied, it is a perfect tie.</p>
+      <p>With integer scorelines, a correct goal difference usually implies the correct result, so tier 1 is largely defensive.</p>
+      <p>This is an unofficial simulator. It approximates Tipmaster’s stated rules, not an official implementation. It is not affiliated with Tipmaster.</p>
+    </details>
+
+    <footer>
+      Duel Lab — a small feature stub for the tipmaster.de World Cup assessment. Unofficial.
+    </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
